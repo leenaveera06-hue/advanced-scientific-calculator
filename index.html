@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCalc - Fast, Simple & Smart Calculations</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-calculator"></i>
+                <span>SmartCalc</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#calculator" class="nav-link">Calculator</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="theme-toggle">
+                <button id="themeToggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">SmartCalc</h1>
+            <p class="hero-tagline">Fast, Simple & Smart Calculations</p>
+            <p class="hero-description">Perform quick and accurate calculations with our modern, user-friendly calculator app.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('calculator').scrollIntoView({behavior: 'smooth'})">Try Now</button>
+                <a href="https://github.com/leema-veera/calculator-app" class="btn btn-secondary" target="_blank">
+                    <i class="fab fa-github"></i> View Source Code
+                </a>
+            </div>
+        </div>
+        <div class="hero-illustration">
+            <div class="calculator-preview">
+                <div class="calc-screen">2 + 2 = 4</div>
+                <div class="calc-buttons">
+                    <span>1</span> <span>2</span> <span>3</span>
+                    <span>4</span> <span>5</span> <span>6</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About SmartCalc</h2>
+            <p class="section-description">SmartCalc is a modern, responsive calculator application designed to make mathematical calculations quick, accurate, and enjoyable. Whether you need basic arithmetic or advanced functions, our app provides a seamless experience on any device.</p>
+            
+            <div class="about-grid">
+                <div class="about-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Lightning Fast</h3>
+                    <p>Instant calculations with real-time display updates</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Beautiful Design</h3>
+                    <p>Modern UI with glassmorphism and smooth animations</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Responsive</h3>
+                    <p>Works perfectly on mobile, tablet, and desktop</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-moon"></i>
+                    <h3>Dark Mode</h3>
+                    <p>Easy on the eyes with dark and light theme options</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Features</h2>
+            <p class="section-description">Packed with everything you need for everyday calculations</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-plus"></i></div>
+                    <h3>Addition</h3>
+                    <p>Quick addition calculations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-minus"></i></div>
+                    <h3>Subtraction</h3>
+                    <p>Accurate subtraction operations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-times"></i></div>
+                    <h3>Multiplication</h3>
+                    <p>Fast multiplication calculations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-divide"></i></div>
+                    <h3>Division</h3>
+                    <p>Precise division operations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-percent"></i></div>
+                    <h3>Percentage</h3>
+                    <p>Calculate percentages easily</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-square-root-alt"></i></div>
+                    <h3>Square Root</h3>
+                    <p>Square root calculations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-moon"></i></div>
+                    <h3>Dark Mode</h3>
+                    <p>Choose your preferred theme</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Responsive Design</h3>
+                    <p>Perfect on all devices</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Calculator Section -->
+    <section id="calculator" class="calculator-section">
+        <div class="container">
+            <h2 class="section-title">Try SmartCalc Now</h2>
+            
+            <div class="calculator-wrapper">
+                <div class="calculator">
+                    <div class="display">
+                        <input type="text" id="display" class="display-input" readonly>
+                    </div>
+                    
+                    <div class="buttons-grid">
+                        <button class="btn-calc btn-clear" onclick="clearDisplay()">AC</button>
+                        <button class="btn-calc btn-operator" onclick="appendOperator('/')"><i class="fas fa-divide"></i></button>
+                        <button class="btn-calc btn-operator" onclick="appendOperator('*')"><i class="fas fa-times"></i></button>
+                        <button class="btn-calc btn-operator" onclick="deleteLast()"><i class="fas fa-backspace"></i></button>
+                        
+                        <button class="btn-calc" onclick="appendNumber('7')">7</button>
+                        <button class="btn-calc" onclick="appendNumber('8')">8</button>
+                        <button class="btn-calc" onclick="appendNumber('9')">9</button>
+                        <button class="btn-calc btn-operator" onclick="appendOperator('-')"><i class="fas fa-minus"></i></button>
+                        
+                        <button class="btn-calc" onclick="appendNumber('4')">4</button>
+                        <button class="btn-calc" onclick="appendNumber('5')">5</button>
+                        <button class="btn-calc" onclick="appendNumber('6')">6</button>
+                        <button class="btn-calc btn-operator" onclick="appendOperator('+')"><i class="fas fa-plus"></i></button>
+                        
+                        <button class="btn-calc" onclick="appendNumber('1')">1</button>
+                        <button class="btn-calc" onclick="appendNumber('2')">2</button>
+                        <button class="btn-calc" onclick="appendNumber('3')">3</button>
+                        <button class="btn-calc btn-operator" onclick="calculateSquareRoot()">√</button>
+                        
+                        <button class="btn-calc" onclick="appendNumber('0')" style="grid-column: 1 / 3;">0</button>
+                        <button class="btn-calc" onclick="appendNumber('.')">.</button>
+                        <button class="btn-calc btn-equals" onclick="calculate()">=</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies Section -->
+    <section id="technologies" class="technologies">
+        <div class="container">
+            <h2 class="section-title">Technologies Used</h2>
+            <p class="section-description">Built with modern web technologies</p>
+            
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <i class="fab fa-html5"></i>
+                    <h3>HTML5</h3>
+                    <p>Semantic markup and structure</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fab fa-css3-alt"></i>
+                    <h3>CSS3</h3>
+                    <p>Modern styling with animations</p>
+                </div>
+                <div class="tech-card">
+                    <i class="fab fa-js-square"></i>
+                    <h3>JavaScript</h3>
+                    <p>Interactive calculator logic</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Calculator Previews</h2>
+            <p class="section-description">See SmartCalc in action</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-card">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class="fas fa-calculator fa-3x" style="color: white;"></i>
+                    </div>
+                    <h3>Desktop View</h3>
+                    <p>Full-featured calculator on large screens</p>
+                </div>
+                <div class="gallery-card">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <i class="fas fa-mobile-alt fa-3x" style="color: white;"></i>
+                    </div>
+                    <h3>Mobile View</h3>
+                    <p>Optimized for smartphones and tablets</p>
+                </div>
+                <div class="gallery-card">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <i class="fas fa-moon fa-3x" style="color: white;"></i>
+                    </div>
+                    <h3>Dark Mode</h3>
+                    <p>Easy on the eyes in low-light environments</p>
+                </div>
+                <div class="gallery-card">
+                    <div class="gallery-image" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <i class="fas fa-sun fa-3x" style="color: white;"></i>
+                    </div>
+                    <h3>Light Mode</h3>
+                    <p>Bright and clean interface</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Improvements Section -->
+    <section id="improvements" class="improvements">
+        <div class="container">
+            <h2 class="section-title">Future Improvements</h2>
+            <p class="section-description">Coming soon to SmartCalc</p>
+            
+            <div class="improvements-grid">
+                <div class="improvement-card">
+                    <div class="improvement-number">01</div>
+                    <h3>Scientific Calculator</h3>
+                    <p>Advanced mathematical functions including trigonometry, logarithms, and more</p>
+                </div>
+                <div class="improvement-card">
+                    <div class="improvement-number">02</div>
+                    <h3>Currency Converter</h3>
+                    <p>Real-time currency conversion with live exchange rates</p>
+                </div>
+                <div class="improvement-card">
+                    <div class="improvement-number">03</div>
+                    <h3>Calculation History</h3>
+                    <p>Keep track of all your previous calculations</p>
+                </div>
+                <div class="improvement-card">
+                    <div class="improvement-number">04</div>
+                    <h3>Voice Input</h3>
+                    <p>Perform calculations using voice commands</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-description">Have questions or suggestions? I'd love to hear from you</p>
+            
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>leemaveera@email.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-github"></i>
+                        <div>
+                            <h3>GitHub</h3>
+                            <a href="https://github.com/leema-veera" target="_blank">leema-veera</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-linkedin"></i>
+                        <div>
+                            <h3>LinkedIn</h3>
+                            <a href="https://linkedin.com" target="_blank">Connect with me</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SmartCalc. All rights reserved. | Created by leema-veera</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
